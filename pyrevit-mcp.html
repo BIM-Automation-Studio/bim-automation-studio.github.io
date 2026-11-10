@@ -146,6 +146,8 @@ img { max-width: 100%; display: block; }
 .article-hero__tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,173,181,0.14); color: var(--bas-teal); padding: 6px 12px; border-radius: var(--radius-pill); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; margin-bottom: 20px; }
 .article-hero h1 { font-family: var(--font-display); font-size: clamp(2.1rem, 3.2vw + 1rem, 3rem); font-weight: 700; color: #fff; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 24px; max-width: 820px; }
 .article-hero__deck { font-size: 1.15rem; line-height: 1.55; color: var(--bas-on-navy-mut); max-width: 720px; margin: 0 0 0; }
+.article-hero__note { font-size: 0.95rem; line-height: 1.55; color: var(--bas-on-navy-dim); max-width: 720px; margin: 16px 0 0; padding-left: 14px; border-left: 3px solid var(--bas-teal); }
+.article-hero__note a { color: var(--bas-teal); text-decoration: underline; text-underline-offset: 3px; }
 .article-hero__byline { display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); }
 
 /* STACK OVERVIEW (two cards, just under hero) */
@@ -439,6 +441,7 @@ img { max-width: 100%; display: block; }
       <span class="article-hero__tag"><svg class="ic" style="width:11px;height:11px"><use href="#i-stack"/></svg> Product overview</span>
       <h1>pyRevit + MCP. The complete Revit automation stack.</h1>
       <p class="article-hero__deck">pyRevit gives your team custom ribbon buttons for repeatable, one-click workflows. MCP connects Revit to Claude AI so you can control the model in plain English. Together, they cover the full spectrum of what most firms need.</p>
+      <p class="article-hero__note">Looking for pyRevit 7's free MCP server? That one has Claude write new code for each request. This page covers a different setup: specific tools built and tested around your firm's standards, on Revit 2024 and later, with setup included. <a href="#mcp">See how the two compare</a>.</p>
     </div>
   </div>
 </section>
@@ -520,7 +523,7 @@ img { max-width: 100%; display: block; }
         <h2 id="mcp">Revit MCP: Natural Language Control with Claude AI</h2>
         <p>Revit MCP is a bridge between Claude Desktop and your live Revit model. You give instructions in plain English, like "find all rooms missing a department parameter" or "set the fire rating to 90 minutes on every door in Phase 2", and the AI executes them directly inside Revit in real time.</p>
         <p>This is where MCP earns its place: tasks that vary, require conditional logic, or need you to investigate the model before you know what to change. You do not need a script for every situation. You describe what you want, and it happens.</p>
-        <p>pyRevit 7 and several other free servers can now connect Claude to Revit too. They work by having Claude write new code for each request, which is useful for experimenting. Our MCP server gives Claude specific tools, built and tested around your firm's parameters and standards, so the same request runs the same tool every time. It works on Revit 2024 and later and comes with setup and support.</p>
+        <p>pyRevit 7 and several other free servers can now connect Claude to Revit too. They work by having Claude write new code for each request, which is useful for experimenting. Our MCP server gives Claude specific tools, built and tested around your firm's parameters and standards, so the same request runs the same tool every time. It works on Revit 2024 and later and comes with setup and support. For what a working setup needs, see <a href="blog-revit-mcp-natural-language-control.html#how-to-connect">how to connect Claude to Revit</a>.</p>
 
         <div class="article-callout">
           <div class="article-callout__label">Example</div>
