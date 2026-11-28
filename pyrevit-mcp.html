@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Apply the visitor's saved light/dark choice before the page draws.
+  try { var s = localStorage.getItem('color-scheme'); if (s === 'light' || s === 'dark') document.querySelector('meta[name="color-scheme"]').content = s; } catch (e) {}
+</script>
 <title>pyRevit + MCP for Your Firm: Custom Revit Automation, Built and Supported | BIM Automation Studio</title>
 <meta name="description" content="Custom pyRevit buttons and a production Revit MCP for Claude, built to your firm's standards and supported by me. Runs on Revit 2024 and later.">
 <link rel="icon" href="favicon.png">
@@ -95,307 +100,10 @@
   gtag('config', 'G-WV3SV10YQT');
 </script>
 
-<link rel="stylesheet" href="colors_and_type.css">
-<style>
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bas-paper); }
-img { max-width: 100%; display: block; }
-.container { max-width: var(--container); margin: 0 auto; padding: 0 var(--container-pad); }
-
-.eyebrow {
-  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.18em;
-  text-transform: uppercase; color: var(--bas-teal); font-weight: 600;
-  display: inline-flex; align-items: center; gap: 12px;
-}
-.eyebrow::before { content:""; width:24px; height:1px; background: var(--bas-teal); display: inline-block; }
-
-.btn {
-  display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px;
-  border-radius: var(--radius-sm); font-family: var(--font-display);
-  font-size: 0.98rem; font-weight: 600; text-decoration: none; border: 0;
-  cursor: pointer; transition: all 0.2s ease; line-height: 1; white-space: nowrap;
-}
-.btn--teal { background: var(--bas-teal); color: #fff; }
-.btn--teal:hover { background: #019199; color: #fff; }
-.btn--ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.5); }
-.btn--ghost:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: #fff; }
-
-/* NAV */
-.nav { position: sticky; top: 0; z-index: 100; background: rgba(26,26,46,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,0.06); }
-.nav__inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
-.nav__brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.nav__brand img { height: 38px; width: auto; }
-.nav__brand-text { display: flex; flex-direction: column; line-height: 1; font-family: var(--font-display); }
-.nav__brand-text strong { color: #fff; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.02em; }
-.nav__brand-text span { color: var(--bas-on-navy-dim); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; margin-top: 2px; font-family: var(--font-mono); }
-.nav__links { display: flex; align-items: center; gap: 32px; }
-.nav__link { color: var(--bas-on-navy-mut); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
-.nav__link:hover, .nav__link.active { color: var(--bas-teal); }
-.nav__cta { background: var(--bas-coral); color: #fff; padding: 10px 20px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.92rem; text-decoration: none; transition: background 0.2s; }
-.nav__cta:hover { background: #d63d56; color: #fff; }
-.nav__burger { display: none; background: transparent; border: 0; color: #fff; cursor: pointer; padding: 8px; line-height: 0; }
-
-/* PRODUCT HERO */
-.article-hero { background: var(--bas-navy); color: #fff; padding: 88px 0 72px; position: relative; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.06); }
-.article-hero::before { content:""; position:absolute; inset:0; background-image: var(--pattern-dots); background-size: var(--pattern-dots-size); opacity: 0.6; pointer-events: none; }
-.article-hero__inner { position: relative; z-index: 1; max-width: 880px; }
-.article-hero__crumbs { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bas-on-navy-dim); margin-bottom: 24px; }
-.article-hero__crumbs a { color: var(--bas-on-navy-dim); text-decoration: none; }
-.article-hero__crumbs a:hover { color: var(--bas-teal); }
-.article-hero__crumbs .sep { color: rgba(255,255,255,0.25); }
-.article-hero__tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,173,181,0.14); color: var(--bas-teal); padding: 6px 12px; border-radius: var(--radius-pill); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; margin-bottom: 20px; }
-.article-hero h1 { font-family: var(--font-display); font-size: clamp(2.1rem, 3.2vw + 1rem, 3rem); font-weight: 700; color: #fff; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 24px; max-width: 820px; }
-.article-hero__deck { font-size: 1.15rem; line-height: 1.55; color: var(--bas-on-navy-mut); max-width: 720px; margin: 0 0 0; }
-.article-hero__note { font-size: 0.95rem; line-height: 1.55; color: var(--bas-on-navy-dim); max-width: 720px; margin: 16px 0 0; padding-left: 14px; border-left: 3px solid var(--bas-teal); }
-.article-hero__note a { color: var(--bas-teal); text-decoration: underline; text-underline-offset: 3px; }
-.article-hero__byline { display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); }
-
-/* STACK OVERVIEW (two cards, just under hero) */
-.stack-overview { background: var(--bas-navy); color: #fff; padding: 0 0 88px; position: relative; overflow: hidden; }
-.stack-overview::before { content:""; position:absolute; inset:0; background-image: var(--pattern-dots); background-size: var(--pattern-dots-size); opacity: 0.6; pointer-events: none; }
-.stack-overview__inner { position: relative; z-index: 1; }
-.stack-overview__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 980px; }
-.stack-cta { margin-top: 32px; max-width: 980px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; background: rgba(255,255,255,0.06); border-left: 4px solid var(--bas-teal); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 20px 24px; }
-.stack-cta__label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bas-teal); font-weight: 600; margin-bottom: 4px; }
-.stack-cta__text { margin: 0; color: #fff; }
-.stack-cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.stack-cta__link { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-.stack-cta__link:hover { color: var(--bas-teal); }
-.stack-overview__plus {
-  position: absolute; left: 50%; top: 50%;
-  transform: translate(-50%, -50%);
-  width: 44px; height: 44px; border-radius: 50%;
-  background: var(--bas-navy); border: 1px solid rgba(255,255,255,0.16);
-  display: grid; place-items: center;
-  font-family: var(--font-display); font-weight: 700; color: var(--bas-teal);
-  font-size: 1.4rem; z-index: 2;
-}
-.stack-card {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.10);
-  border-radius: var(--radius-lg);
-  padding: 28px 26px;
-  display: flex; flex-direction: column; gap: 14px;
-}
-.stack-card__head { display: flex; align-items: center; gap: 14px; }
-.stack-card__icon {
-  width: 44px; height: 44px; border-radius: var(--radius-sm);
-  background: rgba(0,173,181,0.15); border: 1px solid rgba(0,173,181,0.35);
-  display: grid; place-items: center; color: var(--bas-teal);
-}
-.stack-card--mcp .stack-card__icon { background: rgba(233,69,96,0.15); border-color: rgba(233,69,96,0.35); color: var(--bas-coral); }
-.stack-card__icon .ic { width: 22px; height: 22px; }
-.stack-card__name { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: #fff; line-height: 1; }
-.stack-card__kicker { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bas-on-navy-dim); margin-top: 4px; }
-.stack-card__desc { color: var(--bas-on-navy-mut); font-size: 0.96rem; line-height: 1.55; margin: 0; }
-.stack-card__role { display: flex; align-items: baseline; gap: 8px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); }
-.stack-card__role-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bas-on-navy-dim); }
-.stack-card__role-val { color: #fff; font-weight: 500; font-size: 0.92rem; }
-.stack-card__price {
-  margin-top: auto; padding-top: 16px;
-  display: flex; align-items: baseline; justify-content: space-between;
-  border-top: 1px solid rgba(255,255,255,0.08);
-}
-.stack-card__price-amt { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; color: var(--bas-gold); line-height: 1; }
-.stack-card__price-amt small { font-family: var(--font-body); font-size: 0.7rem; color: rgba(255,255,255,0.7); margin-left: 2px; }
-.stack-card__price-unit { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bas-on-navy-dim); }
-.byline__avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--bas-teal), var(--bas-blue)); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; color: #fff; font-size: 1rem; letter-spacing: 0.02em; }
-.byline__meta { display: flex; flex-direction: column; gap: 2px; line-height: 1.3; }
-.byline__name { color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 0.96rem; }
-.byline__org { color: var(--bas-on-navy-dim); font-size: 0.82rem; font-family: var(--font-mono); letter-spacing: 0.08em; }
-.byline__sep { width: 1px; height: 32px; background: rgba(255,255,255,0.12); }
-.byline__date { color: var(--bas-on-navy-mut); font-size: 0.88rem; line-height: 1.3; display: flex; flex-direction: column; }
-.byline__date small { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bas-on-navy-dim); }
-.byline__readtime { margin-left: auto; color: var(--bas-on-navy-mut); font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.05em; display: flex; align-items: center; gap: 8px; }
-.byline__readtime::before { content:""; width: 6px; height: 6px; border-radius: 50%; background: var(--bas-teal); flex-shrink: 0; }
-
-/* ARTICLE LAYOUT */
-.article-shell { background: #fff; padding: 64px 0 96px; }
-.article-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 64px; align-items: start; }
-.article { max-width: 720px; font-size: 1.05rem; line-height: 1.75; color: var(--bas-ink); }
-.article h2 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--bas-navy); letter-spacing: -0.01em; line-height: 1.25; margin: 56px 0 18px; scroll-margin-top: 90px; position: relative; padding-left: 22px; }
-.article h2::before { content:""; position: absolute; left: 0; top: 0.45em; width: 8px; height: 8px; background: var(--bas-teal); border-radius: 1px; }
-.article h2:first-child { margin-top: 0; }
-.article p { margin: 0 0 18px; color: var(--bas-ink); }
-.article p:first-child { font-size: 1.18rem; color: var(--bas-ink); line-height: 1.65; }
-.article strong { color: var(--bas-navy); font-weight: 600; }
-.article ul { margin: 0 0 22px; padding-left: 0; list-style: none; }
-.article ul li { position: relative; padding: 4px 0 4px 28px; margin-bottom: 6px; }
-.article ul li::before { content:""; position: absolute; left: 0; top: 0.85em; width: 14px; height: 1.5px; background: var(--bas-coral); }
-.article a { color: var(--bas-blue); border-bottom: 1px solid rgba(60,109,195,0.3); }
-.article a:hover { color: var(--bas-teal); border-bottom-color: var(--bas-teal); }
-
-/* Compare table */
-.compare-table { width: 100%; border-collapse: collapse; margin: 28px 0; font-size: 0.95rem; background: #fff; border: 1px solid var(--bas-line); border-radius: var(--radius-lg); overflow: hidden; }
-.compare-table th { background: var(--bas-navy); color: #fff; padding: 14px 18px; text-align: left; font-family: var(--font-display); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; }
-.compare-table td { padding: 14px 18px; border-top: 1px solid var(--bas-line); vertical-align: top; color: var(--bas-ink); }
-.compare-table td:first-child { font-weight: 500; color: var(--bas-navy); }
-.compare-table td:nth-child(2), .compare-table td:nth-child(3) { text-align: center; width: 22%; }
-.check { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; color: var(--bas-teal); font-weight: 600; }
-.check::before { content:""; width: 18px; height: 18px; border-radius: 50%; background: var(--bas-teal); display: inline-block; position: relative; }
-.check span { position: relative; }
-.compare-table tr:nth-child(even) td { background: var(--bas-paper); }
-
-/* Callout */
-.article-callout { background: var(--bas-paper); border-left: 4px solid var(--bas-teal); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 24px 28px; margin: 32px 0; }
-.article-callout__label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bas-teal); font-weight: 600; margin-bottom: 8px; }
-.article-callout p { margin: 0; }
-
-.article-video { margin: 32px 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--bas-navy); box-shadow: var(--shadow-lift); }
-.article-video__frame { position: relative; padding-bottom: 56.25%; height: 0; }
-.article-video__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.article-video__caption { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bas-on-navy-mut); padding: 12px 20px; background: var(--bas-navy); border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; }
-.article-video__caption span:last-child { color: var(--bas-teal); }
-
-.price-callout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0; }
-.price-pill { background: var(--bas-paper); border: 1px solid var(--bas-line); border-radius: var(--radius-lg); padding: 18px; text-align: center; }
-.price-pill__name { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bas-ink-muted); margin-bottom: 6px; }
-.price-pill__amt { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--bas-navy); line-height: 1; }
-.price-pill__unit { font-family: var(--font-mono); font-size: 0.72rem; color: var(--bas-ink-muted); margin-top: 6px; }
-.price-pill--featured { background: var(--bas-navy); border-color: var(--bas-navy); }
-.price-pill--featured .price-pill__name { color: var(--bas-teal); }
-.price-pill--featured .price-pill__amt { color: #fff; }
-.price-pill--featured .price-pill__unit { color: var(--bas-on-navy-mut); }
-
-.article-tags { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--bas-line); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.article-tags__label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bas-ink-muted); font-weight: 600; margin-right: 6px; }
-.article-tag { display: inline-block; font-family: var(--font-mono); font-size: 0.78rem; padding: 4px 10px; background: var(--bas-paper); border: 1px solid var(--bas-line); border-radius: var(--radius-pill); color: var(--bas-ink-muted); }
-
-/* Pricing link strip: closes the pillar page */
-.pricing-link {
-  margin-top: 56px;
-  padding: 28px 32px;
-  display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  background: var(--bas-navy);
-  border-radius: var(--radius-lg);
-  color: #fff;
-  position: relative; overflow: hidden;
-  box-shadow: var(--shadow-lift);
-}
-.pricing-link::before {
-  content:""; position:absolute; inset:0;
-  background-image: var(--pattern-dots);
-  background-size: var(--pattern-dots-size);
-  opacity: 0.4; pointer-events: none;
-}
-.pricing-link__copy { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px; }
-.pricing-link__label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bas-teal); }
-.pricing-link__copy strong { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: #fff; line-height: 1.4; }
-.pricing-link__cta {
-  position: relative; z-index: 1;
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 12px 20px;
-  background: var(--bas-coral); color: #fff;
-  font-family: var(--font-display); font-weight: 600; font-size: 0.95rem;
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  border-bottom: 0;
-  white-space: nowrap;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-.pricing-link__cta:hover { background: #d63d56; color: #fff; }
-.pricing-link__cta svg { transition: transform 0.2s ease; }
-.pricing-link__cta:hover svg { transform: translateX(2px); }
-
-/* SIDEBAR */
-.sidebar { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 24px; }
-.toc { background: #fff; border: 1px solid var(--bas-line); border-radius: var(--radius-lg); padding: 22px 22px 18px; }
-.toc__label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bas-teal); font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
-.toc__label::before { content:""; width: 18px; height: 1px; background: var(--bas-teal); }
-.toc__list { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
-.toc__list li { counter-increment: toc; border-left: 1.5px solid var(--bas-line); margin: 0; }
-.toc__list li.is-active { border-left-color: var(--bas-teal); }
-.toc__list a { display: block; padding: 8px 0 8px 14px; font-size: 0.88rem; color: var(--bas-ink-muted); text-decoration: none; line-height: 1.4; transition: color 0.15s; position: relative; }
-.toc__list a::before { content: counter(toc, decimal-leading-zero); font-family: var(--font-mono); font-size: 0.7rem; color: var(--bas-line-strong); margin-right: 8px; letter-spacing: 0.05em; }
-.toc__list a:hover { color: var(--bas-blue); }
-.toc__list li.is-active a { color: var(--bas-navy); font-weight: 600; }
-.toc__list li.is-active a::before { color: var(--bas-teal); }
-
-.cta-card { background: var(--bas-navy); color: #fff; border-radius: var(--radius-lg); padding: 24px 22px; position: relative; overflow: hidden; }
-.cta-card::before { content:""; position:absolute; inset:0; background-image: var(--pattern-dots); background-size: 22px 22px; opacity: 0.5; pointer-events: none; }
-.cta-card > * { position: relative; z-index: 1; }
-.cta-card__label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bas-teal); font-weight: 600; margin-bottom: 10px; }
-.cta-card h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: #fff; line-height: 1.2; margin: 0 0 12px; }
-.cta-card p { font-size: 0.88rem; color: var(--bas-on-navy-mut); line-height: 1.5; margin: 0 0 18px; }
-.cta-card__actions { display: flex; flex-direction: column; gap: 8px; }
-.cta-card__action { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-sm); color: #fff; text-decoration: none; font-size: 0.9rem; font-family: var(--font-display); font-weight: 600; transition: all 0.2s; }
-.cta-card__action:hover { background: rgba(0,173,181,0.16); border-color: var(--bas-teal); color: #fff; }
-.cta-card__action--primary { background: var(--bas-coral); border-color: var(--bas-coral); }
-.cta-card__action--primary:hover { background: #d63d56; border-color: #d63d56; }
-.cta-card__action svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.7; }
-
-/* FINAL CTA */
-.final-cta { padding: 80px 0; background: var(--grad-hero); color: #fff; position: relative; overflow: hidden; text-align: center; }
-.final-cta::before { content:""; position:absolute; inset:0; background-image: var(--pattern-dots); background-size: var(--pattern-dots-size); opacity: 0.7; }
-.final-cta__inner { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
-.final-cta h2 { color: #fff; font-family: var(--font-display); font-size: clamp(1.9rem, 2.6vw + 1rem, 2.6rem); font-weight: 700; line-height: 1.2; margin: 12px 0 18px; }
-.final-cta p { color: var(--bas-on-navy-mut); font-size: 1.08rem; line-height: 1.6; margin: 0 0 32px; }
-.final-cta__buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
-.final-cta__bio { margin-top: 28px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.95rem; color: var(--bas-on-navy-mut); line-height: 1.6; text-align: left; }
-.final-cta__bio strong { color: #fff; }
-.final-cta__sig { margin-top: 14px; color: #fff; font-weight: 600; font-family: var(--font-display); letter-spacing: 0.02em; }
-
-/* FOOTER */
-.footer { background: #0c0c1a; color: var(--bas-on-navy-mut); padding: 56px 0 28px; }
-.footer__top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-.footer__brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-.footer__brand img { height: 36px; }
-.footer__brand strong { color: #fff; font-family: var(--font-display); font-size: 1rem; }
-.footer__tag { color: var(--bas-on-navy-dim); font-size: 0.92rem; line-height: 1.55; max-width: 320px; margin: 0; }
-.footer__col h4 { color: #fff; font-family: var(--font-display); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 14px; font-weight: 600; }
-.footer__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.footer__col a { color: var(--bas-on-navy-mut); text-decoration: none; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 8px; }
-.footer__col a:hover { color: var(--bas-teal); }
-.footer__bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; font-size: 0.86rem; color: var(--bas-on-navy-dim); flex-wrap: wrap; gap: 12px; }
-.footer__bottom a { color: var(--bas-on-navy-mut); text-decoration: none; }
-.footer__bottom a:hover { color: var(--bas-teal); }
-
-.ic { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-
-@media (max-width: 1000px) {
-  .article-grid { grid-template-columns: 1fr; gap: 40px; }
-  .sidebar { position: static; order: 2; max-width: 720px; }
-  .toc { display: none; }
-  .footer__top { grid-template-columns: 1fr 1fr; }
-  .price-callout { grid-template-columns: 1fr; }
-}
-@media (max-width: 720px) {
-  .nav__links { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--bas-navy); flex-direction: column; align-items: stretch; padding: 16px 20px 24px; gap: 4px; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); }
-  .nav__links.open { display: flex; }
-  .nav__links .nav__link { padding: 12px 0; font-size: 1rem; }
-  .nav__cta { width: 100%; text-align: center; margin-top: 8px; }
-  .nav__burger { display: inline-block; }
-  .article-hero { padding: 48px 0 40px; }
-  .article-hero h1 { font-size: 1.85rem; }
-  .article-hero__deck { font-size: 1rem; }
-  .article-hero__byline { flex-wrap: wrap; }
-  .byline__readtime { margin-left: 0; width: 100%; padding-top: 8px; }
-  .article-shell { padding: 40px 0 64px; }
-  .article { font-size: 1rem; }
-  .article h2 { font-size: 1.35rem; margin-top: 40px; }
-  .compare-table { font-size: 0.85rem; }
-  .compare-table th, .compare-table td { padding: 10px 12px; }
-  .stack-overview { padding: 0 0 56px; }
-  .stack-overview__grid { grid-template-columns: 1fr; gap: 16px; }
-  .stack-overview__plus { display: none; }
-  .pricing-link { flex-direction: column; align-items: flex-start; gap: 16px; padding: 22px 24px; }
-  .pricing-link__cta { width: 100%; justify-content: center; }
-  .footer__top { grid-template-columns: 1fr; }
-  .footer__bottom { flex-direction: column; align-items: flex-start; }
-}
-
-/* ── FLOATING CTA ── */
-.floating-cta {
-  position: fixed; bottom: 28px; right: 28px; z-index: 999;
-  background: var(--bas-coral); color: #fff;
-  padding: 14px 22px; border-radius: var(--radius-pill);
-  font-family: var(--font-body); font-weight: 600; font-size: 0.92rem;
-  text-decoration: none; white-space: nowrap;
-  box-shadow: 0 4px 20px rgba(233,69,96,0.45);
-  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-}
-.floating-cta:hover { background: #d63d56; transform: translateY(-2px); box-shadow: 0 6px 28px rgba(233,69,96,0.55); color: #fff; }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
@@ -413,22 +121,35 @@ img { max-width: 100%; display: block; }
   </defs>
 </svg>
 
-<header class="nav">
-  <div class="container nav__inner">
-    <a href="index.html" class="nav__brand" aria-label="BIM Automation Studio">
-      <img src="assets/logo-transparent.png" alt="">
-      <span class="nav__brand-text"><strong>BIM Automation Studio</strong><span>Revit · pyRevit · MCP</span></span>
-    </a>
-    <button class="nav__burger" aria-label="Menu" id="burger"><svg class="ic" style="width:24px;height:24px"><use href="#i-menu"/></svg></button>
-    <nav class="nav__links" id="nav-links">
+<a class="skip-link" href="#main">Skip to content</a>
 
-      <a href="blog.html" class="nav__link">Blog</a>
-      <a href="pyrevit-mcp.html" class="nav__link active">pyRevit + MCP</a>
-      <a href="pricing.html" class="nav__link">Pricing</a>
-      <a href="pricing.html#get-in-touch" class="nav__cta">Get Started</a>
-    </nav>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html">
+      <img class="only-light" src="assets/logo-mark-light.png" alt="" width="38" height="33">
+      <img class="only-dark" src="assets/logo-mark-dark.png" alt="" width="38" height="33">
+      <span>BIM Automation Studio</span>
+    </a>
+    <div class="nav-actions">
+      <nav class="site-nav" id="nav-links" aria-label="Main">
+        <a href="blog.html">Blog</a>
+        <a href="pyrevit-mcp.html">pyRevit + MCP</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="pricing.html#get-in-touch" class="btn btn--primary">Get Started</a>
+      </nav>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch between light and dark mode">
+        <svg class="only-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="only-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button type="button" class="icon-btn burger" id="burger" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
   </div>
 </header>
+
+<main id="main">
+
 
 <section class="article-hero">
   <div class="container">
@@ -436,7 +157,7 @@ img { max-width: 100%; display: block; }
       <div class="article-hero__crumbs">
         <a href="index.html">Home</a>
         <span class="sep">/</span>
-        <span style="color:#fff">pyRevit + MCP</span>
+        <span>pyRevit + MCP</span>
       </div>
       <span class="article-hero__tag"><svg class="ic" style="width:11px;height:11px"><use href="#i-stack"/></svg> Product overview</span>
       <h1>pyRevit + MCP. The complete Revit automation stack.</h1>
@@ -669,7 +390,7 @@ img { max-width: 100%; display: block; }
 
 <section class="final-cta">
   <div class="container final-cta__inner">
-    <div class="eyebrow" style="justify-content:center;display:inline-flex;color:var(--bas-teal)"><span>Ready when you are</span></div>
+    <div class="eyebrow"><span>Ready when you are</span></div>
     <h2>Ready to cut the manual work?</h2>
     <p>Tell me what you're working with and I'll put together a custom quote. Takes about 2 minutes. No sales call, no pressure. Direct response from me within 48 hours.</p>
     <div class="final-cta__buttons">
@@ -683,59 +404,54 @@ img { max-width: 100%; display: block; }
   </div>
 </section>
 
-<footer class="footer">
-  <div class="container">
-    <div class="footer__top">
-      <div>
-        <div class="footer__brand">
-          <img src="assets/logo-transparent.png" alt="">
-          <strong>BIM Automation Studio</strong>
-        </div>
-        <p class="footer__tag">Custom Revit automation for architecture, MEP and design-build firms. Built by a 15-year AEC production specialist.</p>
-      </div>
-      <div class="footer__col">
-        <h4>Services</h4>
-        <ul>
-          <li><a href="index.html#services">pyRevit Buttons</a></li>
-          <li><a href="index.html#services">MCP AI Tools</a></li>
-          <li><a href="pyrevit-mcp.html">pyRevit + MCP</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
-          <li><a href="pricing.html#faq">FAQ</a></li>
-        </ul>
-      </div>
-      <div class="footer__col">
-        <h4><a href="blog.html" style="color:inherit;text-decoration:none;font-size:inherit;">Blog</a></h4>
-        <ul>
-          <li><a href="blog-revit-mcp-natural-language-control.html">MCP Walkthrough</a></li>
-          <li><a href="blog-what-is-mcp-in-revit-bim.html">What Is MCP in Revit?</a></li>
-          <li><a href="blog-can-mcp-control-revit-parameters.html">MCP Parameter Control</a></li>
-          <li><a href="blog-revit-workflow-automation-guide.html">Revit Automation Guide</a></li>
-          <li><a href="blog-revit-mcp-not-working-claude.html">Revit MCP Not Working?</a></li>
-        </ul>
-      </div>
-      <div class="footer__col">
-        <h4>Connect</h4>
-        <ul>
-          <li><a href="https://www.linkedin.com/in/ericupshur" target="_blank" rel="noreferrer"><svg class="ic"><use href="#i-linkedin"/></svg> LinkedIn</a></li>
-          <li><a href="https://www.youtube.com/@BIMAutomationStudio" target="_blank" rel="noreferrer"><svg class="ic"><use href="#i-youtube"/></svg> YouTube</a></li>
-          <li><a href="mailto:bimautomationstudio@gmail.com"><svg class="ic"><use href="#i-mail"/></svg> Email</a></li>
-        </ul>
-      </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__top">
+    <div>
+      <a class="brand" href="index.html">
+        <img class="only-light" src="assets/logo-mark-light.png" alt="" width="38" height="33">
+        <img class="only-dark" src="assets/logo-mark-dark.png" alt="" width="38" height="33">
+        <span>BIM Automation Studio</span>
+      </a>
+      <p class="site-footer__tag">Custom Revit automation for architecture, MEP &amp; design-build firms. Built by a 15-year AEC production specialist.</p>
     </div>
-    <div class="footer__bottom">
-      <span>© 2026 BIM Automation Studio. All rights reserved.  ·  <a href="privacy-policy.html">Privacy Policy</a></span>
-      <span><a href="mailto:bimautomationstudio@gmail.com">bimautomationstudio@gmail.com</a></span>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="index.html#services">pyRevit Buttons</a></li>
+        <li><a href="index.html#services">MCP AI Tools</a></li>
+        <li><a href="pyrevit-mcp.html">pyRevit + MCP</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="pricing.html#faq">FAQ</a></li>
+      </ul>
     </div>
+    <div>
+      <h4><a href="blog.html">Blog</a></h4>
+      <ul>
+        <li><a href="blog-revit-mcp-natural-language-control.html">MCP Walkthrough</a></li>
+        <li><a href="blog-what-is-mcp-in-revit-bim.html">What Is MCP in Revit?</a></li>
+        <li><a href="blog-can-mcp-control-revit-parameters.html">MCP Parameter Control</a></li>
+        <li><a href="blog-revit-workflow-automation-guide.html">Revit Automation Guide</a></li>
+        <li><a href="blog-revit-mcp-not-working-claude.html">Revit MCP Not Working?</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/ericupshur" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@BIMAutomationStudio" target="_blank" rel="noreferrer">YouTube</a></li>
+        <li><a href="mailto:bimautomationstudio@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <span>© 2026 BIM Automation Studio. All rights reserved. · <a href="privacy-policy.html">Privacy Policy</a></span>
+    <a href="mailto:bimautomationstudio@gmail.com">bimautomationstudio@gmail.com</a>
   </div>
 </footer>
 
 <script>
-  document.getElementById('burger').addEventListener('click', function() {
-    document.getElementById('nav-links').classList.toggle('open');
-  });
-  document.querySelectorAll('#nav-links a').forEach(function(a){
-    a.addEventListener('click', function(){ document.getElementById('nav-links').classList.remove('open'); });
-  });
   (function() {
     var headings = Array.prototype.slice.call(document.querySelectorAll('.article h2[id]'));
     var tocLinks = document.querySelectorAll('#toc-list a');
@@ -771,7 +487,34 @@ img { max-width: 100%; display: block; }
   })();
 </script>
 
-<a href="pricing.html#get-in-touch" class="floating-cta" onclick="gtag('event','cta_click',{event_category:'floating',event_label:'pyrevit_mcp_floating'})">Apply for Pilot Access</a>
+<script>
+  // Light/dark toggle: two-state, follows the system until the visitor picks.
+  (function () {
+    var meta = document.querySelector('meta[name="color-scheme"]');
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function shown() { return meta.content === 'dark' || (meta.content !== 'light' && mq.matches) ? 'dark' : 'light'; }
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      var next = shown() === 'dark' ? 'light' : 'dark';
+      var system = mq.matches ? 'dark' : 'light';
+      try { if (next === system) localStorage.removeItem('color-scheme'); else localStorage.setItem('color-scheme', next); } catch (e) {}
+      meta.content = next === system ? 'light dark' : next;
+    });
+    window.addEventListener('storage', function (e) {
+      if (e.key === 'color-scheme') meta.content = e.newValue || 'light dark';
+    });
+  })();
+  // Mobile nav toggle
+  (function () {
+    var burger = document.getElementById('burger'), nav = document.getElementById('nav-links');
+    burger.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); });
+    });
+  })();
+</script>
 
 <script src="assets/bas-analytics.js" defer></script>
 </body>
