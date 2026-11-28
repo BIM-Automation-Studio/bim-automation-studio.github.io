@@ -87,8 +87,8 @@
     <p class="hero__note">The founding pilot is 30 days of full access, with no subscription and no onboarding fee.</p>
   </div>
   <div class="container hero__media">
-    <img class="shot" src="assets/home-mcp-walls.jpg" width="1600" height="833" fetchpriority="high" alt="A Revit floor plan with party walls selected, next to a Claude chat that found every wall with party in its type name">
-    <p class="caption">A real session: Claude finds and selects every wall with "party" in its type name, in a live Revit model.</p>
+    <video class="shot" id="hero-video" src="assets/home-hero-loop.mp4" poster="assets/home-mcp-walls.jpg" width="1920" height="1000" autoplay muted loop playsinline controls preload="auto" title="MCP-Demo hero loop" aria-label="Screen recording of Claude running Revit tools in a live model: exporting a fire-rated door schedule, then finding every wall with party in its type name"></video>
+    <p class="caption">A real session in a live Revit model: Claude exports a fire-rated door schedule, then finds every wall with "party" in its type name.</p>
   </div>
 </section>
 
@@ -264,6 +264,11 @@
     window.addEventListener('storage', function (e) {
       if (e.key === 'color-scheme') meta.content = e.newValue || 'light dark';
     });
+  })();
+  // Respect reduced-motion settings: show the still frame instead of the moving loop.
+  (function () {
+    var v = document.getElementById('hero-video');
+    if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
   })();
   // Mobile nav toggle
   (function () {
